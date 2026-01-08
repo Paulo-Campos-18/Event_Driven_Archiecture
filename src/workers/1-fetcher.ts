@@ -9,6 +9,9 @@ const prisma = new PrismaClient();
 
 export async function startFetcherWorker(requestId: string) {
   console.log(`[Fetcher] Iniciando ID: ${requestId}`);
+
+  let randomN = Math.random();
+  if(randomN <= 0.3) throw new Error ("[Fetcher] Erro fatal ao adiquirir dados!")
   
   // Atualiza Status
   await prisma.request.update({ where: { id: requestId }, data: { status: 'fetching' } });

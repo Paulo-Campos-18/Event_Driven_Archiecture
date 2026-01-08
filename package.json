@@ -14,12 +14,28 @@
     "redis": "^4.6.11"
   },
   "devDependencies": {
-    "prisma": "^5.7.0",
-    "tsx": "^4.6.2",
-    "typescript": "^5.3.3",
     "@types/express": "^4.17.21",
     "@types/node": "^20.10.4",
     "@types/nodemailer": "^6.4.14",
-    "@types/pdfkit": "^0.13.3"
-  }
+    "@types/pdfkit": "^0.13.3",
+    "prisma": "^5.7.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.6.2",
+    "typescript": "^5.9.3"
+  },
+  "version": "1.0.0",
+  "description": "Sistema de geração de relatórios assíncrono baseado em eventos, utilizando Node.js, Redis (Pub/Sub) e Workers dedicados.",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Paulo-Campos-18/Event_Driven_Archiecture.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Paulo-Campos-18/Event_Driven_Archiecture/issues"
+  },
+  "homepage": "https://github.com/Paulo-Campos-18/Event_Driven_Archiecture#readme"
 }
