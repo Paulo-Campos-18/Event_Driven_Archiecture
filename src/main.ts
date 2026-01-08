@@ -3,6 +3,7 @@ import { connectRedis, subscriber } from './config/redis';
 import { startFetcherWorker } from './workers/1-fetcher';
 import { startPdfWorker } from './workers/2-pdf';
 import { startEmailWorker } from './workers/3-email';
+import { startFailedProcessing } from './workers/4-dlq';
 
 async function bootstrap() {
   await connectRedis();
@@ -22,6 +23,10 @@ async function bootstrap() {
   // Worker 3: Ouve 'sending' (disparado pelo Worker 2)
   await subscriber.subscribe('process:sending', (requestId) => {
     startEmailWorker(requestId);
+  });
+  // Worker 4: Ouve 'sending' (que pode ser disparado pelo Worker 1)
+  await subscriber.subscribe('process:failed', (requestId) => {
+    startFailedProcessing(requestId);
   });
 
   console.log("Workers escutando no Redis...");
