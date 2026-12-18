@@ -1,7 +1,7 @@
 import { createClient } from 'redis';
 
 const redisConfig = {
-  url: 'redis://52.55.103.172:443' 
+  url: process.env.REDIS_URL ?? 'redis://localhost:6379'
 };
 
 // Precisamos de clientes separados para publicar e subscrever
